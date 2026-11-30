@@ -74,7 +74,7 @@
             </build>
         </profile>
         <profile>
-            <id>RerunFileWithListener</id>
+            <id>ParallelLogin</id>
             <build>
                 <pluginManagement>
                     <plugins>

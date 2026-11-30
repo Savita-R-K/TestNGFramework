@@ -12,36 +12,40 @@ import static reportManager.ExtentReportTestNG.getReportsObject;
 
 
 public class Listeners extends BaseTest implements ITestListener {
-    ExtentReports extent=getReportsObject();
+    ExtentReports extent = getReportsObject();
     ExtentTest test;
     //to make Thread safe and support parallel execution
-    ThreadLocal<ExtentTest> extentTest=new ThreadLocal<ExtentTest>();
+    ThreadLocal<ExtentTest> extentTest = new ThreadLocal<ExtentTest>();
+
     @Override
-    public void onTestStart(ITestResult result){
-        test=extent.createTest(result.getMethod().getMethodName());
+    public void onTestStart(ITestResult result) {
+        test = extent.createTest(result.getMethod().getMethodName());
         extentTest.set(test);
     }
 
     @Override
-    public void onTestSuccess(ITestResult result){
-        extentTest.get().log(Status.PASS,"Test Passed");
+    public void onTestSuccess(ITestResult result) {
+        extentTest.get().log(Status.PASS, "Test Passed");
     }
 
     @Override
-    public void onTestFailure(ITestResult result){
+    public void onTestFailure(ITestResult result) {
         extentTest.get().fail(result.getThrowable());
-        String filepath=null;
         try {
-            driver=(WebDriver)result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
-            filepath=getScreenshotPathForTest(result.getMethod().getMethodName(),driver);
+            String filePath = getScreenshotPathForTest(
+                    result.getMethod().getMethodName(),
+                    BaseTest.getDriver());
+            extentTest.get()
+                    .addScreenCaptureFromPath(
+                            filePath,
+                            result.getMethod().getMethodName());
         } catch (Exception e) {
             e.printStackTrace();
         }
-        extentTest.get().addScreenCaptureFromPath(filepath,result.getMethod().getMethodName());
     }
 
     @Override
-    public void onFinish(ITestContext context){
+    public void onFinish(ITestContext context) {
         extent.flush();
     }
 }

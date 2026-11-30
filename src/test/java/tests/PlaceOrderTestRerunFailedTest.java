@@ -15,7 +15,7 @@ public class PlaceOrderTestRerunFailedTest extends BaseTest {
         String confirmationMsg = "THANKYOU FOR THE ORDER.";
 
         //login using username and password and navigate to product page
-        ProductPage productPage = landingPage.login(getProp("username"), getProp("password"));
+        ProductPage productPage = getLandingPage().login(getProp("username"), getProp("password"));
 
         //add product to cart, verify alert
         Thread.sleep(3000);
@@ -48,7 +48,7 @@ public class PlaceOrderTestRerunFailedTest extends BaseTest {
 
 
         //login using username and password and navigate to product page
-        ProductPage productPage = landingPage.login(getProp("username"), getProp("password"));
+        ProductPage productPage = getLandingPage().login(getProp("username"), getProp("password"));
 
         //add product to cart, verify alert
         Thread.sleep(2000);

@@ -13,7 +13,7 @@ public class DataProviderTest extends BaseTest{
         String countryName = "India";
 
         //login using username and password and navigate to product page
-        ProductPage productPage =landingPage.login(username, password);
+        ProductPage productPage =getLandingPage().login(username, password);
 
         //add product to cart, verify alert
         Thread.sleep(3000);

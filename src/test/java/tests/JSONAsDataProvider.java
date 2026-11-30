@@ -18,7 +18,7 @@ public class JSONAsDataProvider extends BaseTest {
         String countryName = "India";
 
         //login using username and password and navigate to product page
-        ProductPage productPage = landingPage.login(inputMap.get("username"), inputMap.get("password"));
+        ProductPage productPage = getLandingPage().login(inputMap.get("username"), inputMap.get("password"));
 
         //add product to cart, verify alert
         Thread.sleep(3000);
