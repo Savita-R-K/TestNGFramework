@@ -10,7 +10,7 @@ public class DependencyTest extends BaseTest{
     String productName = "ZARA COAT 3";
 
     @Test
-    public void placeOrder() throws InterruptedException {
+    public void placeOrder()  {
         String countryName = "India";
         String confirmationMsg = "THANKYOU FOR THE ORDER.";
 
@@ -18,7 +18,6 @@ public class DependencyTest extends BaseTest{
         ProductPage productPage = getLandingPage().login(getProp("username"), getProp("password"));
 
         //add product to cart, verify alert
-        Thread.sleep(3000);
         Assert.assertEquals(productPage.addProductToCart(productName), "Product Added To Cart");
 
         //navigate to cart page
