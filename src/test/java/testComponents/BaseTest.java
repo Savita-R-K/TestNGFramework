@@ -64,6 +64,7 @@ public class BaseTest {
             }
 
             driver.set(new ChromeDriver(options));
+            //For headless mode->but still not working
 //            getDriver().manage().window().setSize(new Dimension(1920,1080));
 
         } else if (browserName.equalsIgnoreCase("edge")) {
