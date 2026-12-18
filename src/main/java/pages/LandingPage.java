@@ -35,7 +35,6 @@ public class LandingPage extends AbstractComponent {
         String url = System.getProperty("url");
         if (url == null || url.isEmpty()) {
             url = prop.getProperty("url");
-            System.out.println("properties url");
         }
         driver.get(url);
     }
