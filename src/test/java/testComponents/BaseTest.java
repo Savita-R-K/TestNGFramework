@@ -2,6 +2,7 @@
 package testComponents;
 
 import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -63,6 +64,7 @@ public class BaseTest {
             }
 
             driver.set(new ChromeDriver(options));
+//            getDriver().manage().window().setSize(new Dimension(1920,1080));
 
         } else if (browserName.equalsIgnoreCase("edge")) {
 
