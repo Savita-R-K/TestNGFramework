@@ -4,9 +4,13 @@
     <listeners>
         <listener class-name="testComponents.Listeners"/>
     </listeners>
-    <test name="Login" thread-count="5">
+    <test name="Invalid product" >
         <classes>
-            <class name="tests.LoginTest"/>
+            <class name="tests.PlaceOrderTestRerunFailedTest">
+                <methods>
+                    <include name="invalidProduct"/>
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

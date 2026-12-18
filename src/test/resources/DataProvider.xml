@@ -6,7 +6,7 @@
     <!--            <include name="dataProvider"/>-->
     <!--        </run>-->
     <!--    </groups>-->
-    <test name="DataProvider" thread-count="2">
+    <test name="DataProvider">
         <classes>
             <class name="tests.DataProviderTest"/>
             <class name="tests.HashMapAsDataProviderTest"/>

@@ -18,7 +18,7 @@ public class AbstractComponent{
     }
 
     public void waitForTheElementToAppear(WebElement ele){
-        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(8));
+        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(5));
         wait.until(ExpectedConditions.visibilityOf(ele));
     }
     public void waitForTheElementToDisappear(WebElement ele){

@@ -10,10 +10,15 @@ import java.util.List;
 
 public class ProductPage extends AbstractComponent {
 
-    @FindBy(css = "div[role='alert']")
+    @FindBy(xpath = "//div[contains(@aria-label,'Incorrect email')]")
     WebElement alert;
 
-    @FindBy(id = "toast-container")
+    @FindBy(xpath = "//div[contains(@aria-label,'Product Added To Cart')]")
+    WebElement addedToCartAlert;
+
+
+
+    @FindBy(css="[aria-label='Login Successfully']")
     WebElement loginMsg;
 
     @FindBy(css = "button[routerlink*='cart']")
@@ -39,9 +44,9 @@ public class ProductPage extends AbstractComponent {
 
     public String addProductToCart(String prodName) {
         getProduct(prodName).findElement(By.cssSelector("div[class='card-body'] button:last-of-type")).click();
-        waitForTheElementToAppear(alert);
-        String alertText=alert.getText();
-        waitForTheElementToDisappear(alert);
+
+        String alertText=addedToCartAlert.getText();
+        waitForTheElementToDisappear(addedToCartAlert);
         return alertText;
 
     }
@@ -53,12 +58,12 @@ public class ProductPage extends AbstractComponent {
 
     public String getToastMessage() {
         waitForTheElementToAppear(alert);
-        return alert.getText();
+        return alert.getText().trim();
     }
 
     public String getLoginMessage() {
         waitForTheElementToAppear(loginMsg);
-        return loginMsg.getText();
+        return loginMsg.getText().trim();
     }
 
 

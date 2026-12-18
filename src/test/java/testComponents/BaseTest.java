@@ -1,3 +1,4 @@
+
 package testComponents;
 
 import org.apache.commons.io.FileUtils;
@@ -9,6 +10,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+
 import pages.LandingPage;
 
 import java.io.File;
@@ -19,36 +21,66 @@ import java.time.Duration;
 import java.util.Properties;
 
 public class BaseTest {
-    //    public WebDriver driver;
-//    ThreadLocal<WebDriver> driver;
-    private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();
-    Properties prop;
-    ThreadLocal<LandingPage> landingPage = new ThreadLocal<>();
+
+    private static final ThreadLocal<WebDriver> driver =
+            new ThreadLocal<>();
+
+    private final ThreadLocal<LandingPage> landingPage =
+            new ThreadLocal<>();
+
+    private final ThreadLocal<Properties> prop =
+            new ThreadLocal<>();
 
     @BeforeMethod(alwaysRun = true)
     public void initDriver() {
 
-        prop = new Properties();
+        Properties properties = new Properties();
+
         try {
-            prop.load(Files.newInputStream(Paths.get(System.getProperty("user.dir") + "/src/main/resources/GlobalData.properties")));
+            properties.load(Files.newInputStream(
+                    Paths.get(System.getProperty("user.dir")
+                            + "/src/main/resources/GlobalData.properties")));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
-        String browserName = System.getProperty("browser") != null ? System.getProperty("browser") : prop.getProperty("browser");
-        if (browserName.contains("chrome")) {
+        prop.set(properties);
+
+        String browserName = System.getProperty("browser") != null
+                ? System.getProperty("browser")
+                : properties.getProperty("browser");
+
+        if (browserName == null) {
+            throw new RuntimeException("Browser is not configured");
+        }
+
+        if (browserName.toLowerCase().contains("chrome")) {
+
             ChromeOptions options = new ChromeOptions();
-            if (browserName.contains("headless")) {
+
+            if (browserName.toLowerCase().contains("headless")) {
                 options.addArguments("--headless=new");
             }
+
             driver.set(new ChromeDriver(options));
+
         } else if (browserName.equalsIgnoreCase("edge")) {
+
             driver.set(new EdgeDriver());
+
+        } else {
+            throw new RuntimeException(
+                    "Unsupported browser: " + browserName);
         }
-        driver.get().manage().window().maximize();
-        driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
+        getDriver().manage().window().maximize();
+
+        getDriver().manage().timeouts()
+                .implicitlyWait(Duration.ofSeconds(5));
+
         landingPage.set(new LandingPage(getDriver()));
-        getLandingPage().goTo(prop);
+
+        getLandingPage().goTo(properties);
     }
 
     public static WebDriver getDriver() {
@@ -60,23 +92,40 @@ public class BaseTest {
     }
 
     public String getProp(String key) {
-        return prop.getProperty(key);
+        return prop.get().getProperty(key);
     }
-
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        getDriver().quit();
-        if (getDriver() != null) {
-            getDriver().quit();
+
+        try {
+            if (getDriver() != null) {
+                getDriver().quit();
+            }
+        } finally {
+            driver.remove();
+            landingPage.remove();
+            prop.remove();
         }
     }
 
-    public static String getScreenshotPathForTest(String testCaseName, WebDriver driver) throws IOException {
+    public static String getScreenshotPathForTest(
+            String testCaseName, WebDriver driver)
+            throws IOException {
+
         TakesScreenshot screenshot = (TakesScreenshot) driver;
+
         File src = screenshot.getScreenshotAs(OutputType.FILE);
-        File dest = new File(System.getProperty("user.dir") + "//reports//" + testCaseName + ".png");
+
+        File dest = new File(
+                System.getProperty("user.dir")
+                        + "//reports//"
+                        + testCaseName + "_"
+                        + Thread.currentThread().getId()
+                        + ".png");
+
         FileUtils.copyFile(src, dest);
-        return System.getProperty("user.dir") + "//reports//" + testCaseName + ".png";
+
+        return dest.getAbsolutePath();
     }
 }

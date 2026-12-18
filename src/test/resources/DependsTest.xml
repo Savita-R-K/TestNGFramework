@@ -7,7 +7,7 @@
 
 <!--    //Thread count allows to give the count to suite tag for parallel variable -->
 <!--    if parallel=method in suite, thread count is 2 in test , then it runs 2 methods at a time from the tests given-->
-    <test name="Dependency" thread-count="5">
+    <test name="Dependency">
         <classes>
             <class name="tests.DependencyTest">
                 <methods>
