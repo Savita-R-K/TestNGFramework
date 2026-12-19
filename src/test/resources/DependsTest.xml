@@ -1,12 +1,12 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
 <!--        parallel="methods"-->
-<suite  name="DependsTest" verbose="1">
+<suite name="DependsTest" verbose="1">
     <listeners>
         <listener class-name="testComponents.Listeners"/>
     </listeners>
 
-<!--    //Thread count allows to give the count to suite tag for parallel variable -->
-<!--    if parallel=method in suite, thread count is 2 in test , then it runs 2 methods at a time from the tests given-->
+    <!--    //Thread count allows to give the count to suite tag for parallel variable -->
+    <!--    if parallel=method in suite, thread count is 2 in test , then it runs 2 methods at a time from the tests given-->
     <test name="Dependency">
         <classes>
             <class name="tests.DependencyTest">
@@ -16,6 +16,4 @@
             </class>
         </classes>
     </test>
-
-
 </suite>
