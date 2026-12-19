@@ -9,8 +9,8 @@
     <test name="DataProvider">
         <classes>
             <class name="tests.DataProviderTest"/>
-<!--            <class name="tests.HashMapAsDataProviderTest"/>-->
-<!--            <class name="tests.JSONAsDataProvider"/>-->
+            <class name="tests.HashMapAsDataProviderTest"/>
+            <class name="tests.JSONAsDataProvider"/>
         </classes>
     </test>
 </suite>
