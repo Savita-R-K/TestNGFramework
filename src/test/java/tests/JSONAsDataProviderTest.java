@@ -11,9 +11,9 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 
-public class JSONAsDataProvider extends BaseTest {
+public class JSONAsDataProviderTest extends BaseTest {
 
-    @Test(dataProvider = "getData", groups = "dataProvider")
+    @Test(dataProvider = "getData", groups = "DataProviderTests")
     public void placeOrderAndVerifyHistory(HashMap<String, String> inputMap) throws InterruptedException {
         String countryName = "India";
 
@@ -21,7 +21,6 @@ public class JSONAsDataProvider extends BaseTest {
         ProductPage productPage = getLandingPage().login(inputMap.get("username"), inputMap.get("password"));
 
         //add product to cart, verify alert
-        Thread.sleep(3000);
         Assert.assertEquals(productPage.addProductToCart(inputMap.get("productName")), "Product Added To Cart");
 
         //navigate to cart page
@@ -38,13 +37,13 @@ public class JSONAsDataProvider extends BaseTest {
 
         //placeOrder and navigate to ConfirmationPage
         ConfirmationPage confirmationPage = checkoutPage.placeOrder();
-
+        String orderId=confirmationPage.grabOrderID();
         //navigate to orders page
         Thread.sleep(3000);
         MyOrdersPage myOrdersPage = productPage.navigateToMyOrdersPage();
 
         //check for recent order
-        Assert.assertTrue(myOrdersPage.assertOrderHistory(inputMap.get("productName")));
+        Assert.assertTrue(myOrdersPage.assertOrderHistory(orderId),String.format("Order Id : %s found in order history",orderId));
     }
 
     @DataProvider

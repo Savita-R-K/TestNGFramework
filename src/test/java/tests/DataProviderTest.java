@@ -8,7 +8,7 @@ import testComponents.BaseTest;
 
 public class DataProviderTest extends BaseTest{
 
-    @Test(dataProvider = "getData",groups = "dataProvider")
+    @Test(dataProvider = "getData",groups = {"regression","DataProviderTests"})
     public void placeOrderAndVerifyHistory(String username,String password,String productName) throws InterruptedException {
         String countryName = "India";
 
@@ -16,7 +16,6 @@ public class DataProviderTest extends BaseTest{
         ProductPage productPage =getLandingPage().login(username, password);
 
         //add product to cart, verify alert
-        Thread.sleep(3000);
         Assert.assertEquals(productPage.addProductToCart(productName), "Product Added To Cart");
 
         //navigate to cart page
@@ -33,13 +32,13 @@ public class DataProviderTest extends BaseTest{
 
         //placeOrder and navigate to ConfirmationPage
         ConfirmationPage confirmationPage = checkoutPage.placeOrder();
+        String orderId=confirmationPage.grabOrderID();
 
         //navigate to orders page
-        Thread.sleep(3000);
         MyOrdersPage myOrdersPage=productPage.navigateToMyOrdersPage();
 
-        //check for recent order
-        Assert.assertTrue(myOrdersPage.assertOrderHistory(productName));
+        //check for order id
+        Assert.assertTrue(myOrdersPage.assertOrderHistory(orderId),String.format("Order Id : %s found in order history",orderId));
     }
 
     @DataProvider

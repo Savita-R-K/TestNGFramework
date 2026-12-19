@@ -1,16 +1,19 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
 
 <suite  name="DataProviderAndMapsAndJSON" verbose="1">
-    <!--    <groups>-->
-    <!--        <run>-->
-    <!--            <include name="dataProvider"/>-->
-    <!--        </run>-->
-    <!--    </groups>-->
+        <groups>
+            <run>
+                <include name="DataProviderTests"/>
+            </run>
+        </groups>
+    <listeners>
+        <listener class-name="testComponents.Listeners"/>
+    </listeners>
     <test name="DataProvider">
         <classes>
             <class name="tests.DataProviderTest"/>
             <class name="tests.HashMapAsDataProviderTest"/>
-            <class name="tests.JSONAsDataProvider"/>
+            <class name="tests.JSONAsDataProviderTest"/>
         </classes>
     </test>
 </suite>

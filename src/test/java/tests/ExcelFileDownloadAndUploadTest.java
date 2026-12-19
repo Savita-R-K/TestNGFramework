@@ -23,7 +23,7 @@ import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.Iterator;
 
-public class ExcelFileDownloadAndUpload {
+public class ExcelFileDownloadAndUploadTest {
     DataFormatter formatter=new DataFormatter();
 
     @Test

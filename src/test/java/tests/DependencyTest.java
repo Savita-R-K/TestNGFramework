@@ -8,7 +8,7 @@ import testComponents.BaseTest;
 public class DependencyTest extends BaseTest{
 
     String productName = "ZARA COAT 3";
-
+    String orderId;
     @Test
     public void placeOrder()  {
         String countryName = "India";
@@ -37,6 +37,9 @@ public class DependencyTest extends BaseTest{
 
         //msg confirmation
         Assert.assertEquals(confirmationPage.assertMsg(), confirmationMsg);
+
+        //grab order id
+        orderId=confirmationPage.grabOrderID();
     }
 
     @Test(dependsOnMethods = {"placeOrder"})
@@ -49,6 +52,6 @@ public class DependencyTest extends BaseTest{
         MyOrdersPage myOrdersPage=productPage.navigateToMyOrdersPage();
 
         //check for recent order
-        Assert.assertTrue(myOrdersPage.assertOrderHistory(productName));
+        Assert.assertTrue(myOrdersPage.assertOrderHistory(orderId),String.format("Order Id : %s found in order history",orderId));
     }
 }

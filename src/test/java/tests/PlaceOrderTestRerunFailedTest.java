@@ -18,7 +18,6 @@ public class PlaceOrderTestRerunFailedTest extends BaseTest {
         ProductPage productPage = getLandingPage().login(getProp("username"), getProp("password"));
 
         //add product to cart, verify alert
-        Thread.sleep(3000);
         Assert.assertEquals(productPage.addProductToCart(productName), "Product Added To Cart");
 
         //navigate to cart page
@@ -38,6 +37,14 @@ public class PlaceOrderTestRerunFailedTest extends BaseTest {
 
         //msg confirmation
         Assert.assertEquals(confirmationPage.assertMsg(), confirmationMsg);
+        String orderId=confirmationPage.grabOrderID();
+
+        MyOrdersPage myOrdersPage = productPage.navigateToMyOrdersPage();
+
+        //assert order id
+        Assert.assertTrue(myOrdersPage.assertOrderHistory(orderId),String.format("Order Id : %s found in order history",orderId));
+
+
     }
 
     @Test(retryAnalyzer = RerunOnTestFailure.class)
@@ -51,7 +58,7 @@ public class PlaceOrderTestRerunFailedTest extends BaseTest {
         ProductPage productPage = getLandingPage().login(getProp("username"), getProp("password"));
 
         //add product to cart, verify alert
-        Thread.sleep(2000);
+
         Assert.assertEquals(productPage.addProductToCart(productName), "Product Added To Cart");
 
         //navigate to cart page

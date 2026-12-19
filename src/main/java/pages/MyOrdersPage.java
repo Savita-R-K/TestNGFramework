@@ -1,6 +1,7 @@
 package pages;
 
 import abstractComponents.AbstractComponent;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -16,7 +17,8 @@ public class MyOrdersPage extends AbstractComponent {
         this.driver=driver;
     }
 
-    public boolean assertOrderHistory(String productName) {
-        return recentOrder.getText().equals(productName);
+    public boolean assertOrderHistory(String orderId) {
+        WebElement ele=driver.findElement(By.xpath(String.format("//th[text()='%s']",orderId)));
+        return ele.isDisplayed();
     }
 }

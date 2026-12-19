@@ -9,6 +9,8 @@ public class ConfirmationPage extends AbstractComponent {
 
     @FindBy(css = ".hero-primary")
     WebElement confirmationMsg;
+    @FindBy(xpath = "//label[@class='ng-star-inserted']")
+    WebElement orderIDString;
 
     WebDriver driver;
     public ConfirmationPage(WebDriver driver){
@@ -18,5 +20,9 @@ public class ConfirmationPage extends AbstractComponent {
 
     public String assertMsg() {
         return confirmationMsg.getText();
+    }
+
+    public String grabOrderID(){
+        return orderIDString.getText().trim().split(" ")[1];
     }
 }

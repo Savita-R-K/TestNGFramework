@@ -8,7 +8,7 @@ import testComponents.BaseTest;
 
 public class LoginTest extends BaseTest {
 
-    @Test//(retryAnalyzer=RerunOnTestFailure.class)
+    @Test
     public void invalidLogin() {
 
         ProductPage productPage = getLandingPage().login("savitaravindra57@gmail.com", "1234");
@@ -17,7 +17,7 @@ public class LoginTest extends BaseTest {
 
     }
 
-    @Test//(retryAnalyzer=RerunOnTestFailure.class)
+    @Test(groups = "regression")
     public void validLogin() {
         ProductPage productPage = getLandingPage().login(getProp("username"), getProp("password"));
         //add product to cart, verify alert
