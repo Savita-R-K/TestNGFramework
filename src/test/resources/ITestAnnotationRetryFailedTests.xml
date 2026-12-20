@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+
+<suite  name="ITestAnnotationTransformer" verbose="1">
+    <listeners>
+        <listener class-name="testComponents.GlobalRerunAnnotationTransformer"/>
+    </listeners>
+    <test name="DataProvider">
+        <classes>
+<!--            Invalid Login-->
+            <class name="tests.ITestAnnotationClass1"/>
+<!--            Invalid product name-->
+            <class name="tests.ITestAnnotationClass2"/>
+        </classes>
+    </test>
+</suite>

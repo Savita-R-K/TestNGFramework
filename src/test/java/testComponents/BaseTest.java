@@ -12,6 +12,8 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import pages.LandingPage;
 
 import java.io.File;
@@ -32,8 +34,23 @@ public class BaseTest {
     private final ThreadLocal<Properties> prop =
             new ThreadLocal<>();
 
+    //@Factory used to send browser name through the constructor
+    private final String browserName;
+
+    //test classes without @factory or calling with empty constructor
+    public BaseTest() {
+        this.browserName = null;
+    }
+
+    //for the test methods using @Factory
+    public BaseTest(String browserName) {
+        this.browserName = browserName;
+    }
+    //--------------------------------------------------------//
+
+    @Parameters("browserName")
     @BeforeMethod(alwaysRun = true)
-    public void initDriver() {
+    public void initDriver(@Optional("null") String xmlBrowser) {
 
         Properties properties = new Properties();
 
@@ -47,33 +64,37 @@ public class BaseTest {
 
         prop.set(properties);
 
-        String browserName = System.getProperty("browser") != null
+        //xml browser passed from BrowserParameterized.xml
+        //@Factory used to send browser name through the constructor
+        String selectedBrowser =xmlBrowser!=null
+                ?xmlBrowser
+                :browserName != null
+                ? browserName
+                : System.getProperty("browser") != null
                 ? System.getProperty("browser")
                 : properties.getProperty("browser");
 
-        if (browserName == null) {
+        if (selectedBrowser == null) {
             throw new RuntimeException("Browser is not configured");
         }
 
-        if (browserName.toLowerCase().contains("chrome")) {
+        if (selectedBrowser.toLowerCase().contains("chrome")) {
 
             ChromeOptions options = new ChromeOptions();
 
-            if (browserName.toLowerCase().contains("headless")) {
+            if (selectedBrowser.toLowerCase().contains("headless")) {
                 options.addArguments("--headless=new");
             }
 
             driver.set(new ChromeDriver(options));
             //For headless mode->but still not working
-            getDriver().manage().window().setSize(new Dimension(1920,1080));
+            getDriver().manage().window().setSize(new Dimension(1920, 1080));
 
-        } else if (browserName.equalsIgnoreCase("edge")) {
-
+        } else if (selectedBrowser.equalsIgnoreCase("edge")) {
             driver.set(new EdgeDriver());
-
         } else {
             throw new RuntimeException(
-                    "Unsupported browser: " + browserName);
+                    "Unsupported browser: " + selectedBrowser);
         }
 
         getDriver().manage().window().maximize();

@@ -6,7 +6,7 @@
     </listeners>
     <test name="Login" thread-count="2">
         <classes>
-            <class name="tests.LoginTest"/>
+            <class name="tests.BrowserNameFactoryLoginTest"/>
         </classes>
     </test>
 </suite>

@@ -7,8 +7,8 @@ import testComponents.BaseTest;
 import testComponents.RerunOnTestFailure;
 
 public class PlaceOrderTestRerunFailedTest extends BaseTest {
-
-    @Test
+    
+    @Test(priority = 1)
     public void placeOrder() throws InterruptedException {
         String productName = "IPHONE 13 PRO";
         String countryName = "India";
@@ -47,7 +47,7 @@ public class PlaceOrderTestRerunFailedTest extends BaseTest {
 
     }
 
-    @Test(retryAnalyzer = RerunOnTestFailure.class)
+    @Test(priority = 2, enabled = false, retryAnalyzer = RerunOnTestFailure.class)
     public void invalidProduct() throws InterruptedException {
         String productName = "IPHONE";
         String countryName = "India";
@@ -61,23 +61,7 @@ public class PlaceOrderTestRerunFailedTest extends BaseTest {
 
         Assert.assertEquals(productPage.addProductToCart(productName), "Product Added To Cart");
 
-        //navigate to cart page
-        CartPage cartPage = productPage.navigateToCartPage();
-
-        //verify cart item
-        Assert.assertTrue(cartPage.assertCartItem(productName));
-
-        //navigate to checkout page
-        CheckoutPage checkoutPage = cartPage.navigateToCheckoutPage();
-
-        //selectCountry
-        checkoutPage.selectCountry(countryName);
-
-        //placeOrder and navigate to ConfirmationPage
-        ConfirmationPage confirmationPage = checkoutPage.placeOrder();
-
-        //msg confirmation
-        Assert.assertEquals(confirmationPage.assertMsg(), confirmationMsg);
-
     }
+
+
 }

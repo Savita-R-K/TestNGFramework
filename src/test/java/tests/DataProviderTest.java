@@ -7,7 +7,6 @@ import pages.*;
 import testComponents.BaseTest;
 
 public class DataProviderTest extends BaseTest{
-
     @Test(dataProvider = "getData",groups = {"regression","DataProviderTests"})
     public void placeOrderAndVerifyHistory(String username,String password,String productName) throws InterruptedException {
         String countryName = "India";

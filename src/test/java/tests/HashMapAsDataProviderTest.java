@@ -9,7 +9,6 @@ import testComponents.BaseTest;
 import java.util.HashMap;
 
 public class HashMapAsDataProviderTest extends BaseTest{
-
     @Test(dataProvider = "getData",groups = "DataProviderTests")
     public void placeOrderAndVerifyHistory(HashMap<String,String> inputMap) throws InterruptedException {
         String countryName = "India";
