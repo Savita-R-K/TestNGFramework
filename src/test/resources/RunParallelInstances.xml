@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<!--        parallel="methods"-->
+<suite  name="ParallelInstances"  parallel="instances" thread-count="2" verbose="1">
+    <test name="LoginInChromeAndEdge" >
+        <classes>
+            <class name="tests.BrowserNameFactoryLoginTest"/>
+        </classes>
+    </test>
+</suite>
